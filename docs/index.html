@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dubai PropTech WhatsApp AI Agent — Live Demo | Kishore K</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111a2e;
+      --border: #1e2d4a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --gold: #f59e0b;
+      --blue: #38bdf8;
+      --hot: #ef4444;
+      --warm: #f59e0b;
+      --cold: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #13233f, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px;
+      border-radius: 999px; background: rgba(16,185,129,0.14); color: var(--accent); border: 1px solid rgba(16,185,129,0.35);
+    }
+    h1 { margin: 8px 0 4px; font-size: 26px; }
+    .sub { color: var(--muted); margin: 0; font-size: 14px; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-link {
+      color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card);
+    }
+    .btn-link:hover { border-color: var(--blue); }
+    .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: #f8fafc; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .preset-btn {
+      cursor: pointer; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: #0f172a; color: var(--blue);
+    }
+    .preset-btn:hover { background: #16223d; border-color: var(--blue); }
+    textarea, input {
+      width: 100%; background: #090e1a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; font-size: 14px; font-family: inherit;
+    }
+    textarea { min-height: 105px; resize: vertical; }
+    .run-btn {
+      margin-top: 12px; width: 100%; cursor: pointer; padding: 11px 16px; font-size: 14px; font-weight: 700;
+      border: none; border-radius: 10px; background: var(--accent); color: #052e16;
+    }
+    .run-btn:hover { filter: brightness(1.08); }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .kpi { background: #090e1a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .pill.HOT { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .pill.WARM { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .pill.COLD { background: rgba(100,116,139,0.2); color: #cbd5e1; border: 1px solid rgba(100,116,139,0.4); }
+    .pill.visa { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid rgba(245,158,11,0.4); }
+    .reply-box {
+      background: #07291f; border: 1px solid #0d5c46; border-radius: 12px; padding: 14px;
+      font-size: 14px; margin-bottom: 14px;
+    }
+    pre {
+      margin: 0; background: #060a14; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 12px; overflow-x: auto; color: #a5f3fc; max-height: 280px;
+    }
+    .row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #16223a; }
+    .row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">LIVE INTERACTIVE DEMO · DUBAI PROPTECH AI</span>
+        <h1>Dubai PropTech WhatsApp AI &amp; n8n Lead Qualifier</h1>
+        <p class="sub">Bilingual EN/AR investor qualification, AED ROI &amp; 4% DLD calculator, 10-Year Golden Visa check, and HMAC-signed n8n webhook payload.</p>
+      </div>
+      <div class="links">
+        <a class="btn-link" href="https://github.com/kishore2797/dubai-proptech-whatsapp-agent" target="_blank">GitHub Repo</a>
+        <a class="btn-link" href="https://kishore2797.github.io/" target="_blank">Portfolio</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Simulate Investor WhatsApp Message</h2>
+        <div class="presets">
+          <button class="preset-btn" onclick="loadPreset('en_hot')">EN · Dubai Marina 2.5M Cash</button>
+          <button class="preset-btn" onclick="loadPreset('ar_hot')">AR · وسط المدينة 2.2M كاش</button>
+          <button class="preset-btn" onclick="loadPreset('en_warm')">EN · JVC 1.2M Mortgage</button>
+          <button class="preset-btn" onclick="loadPreset('cold')">Cold · Brochure Only</button>
+        </div>
+        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">Sender WhatsApp Number</label>
+        <input id="sender" value="+971502284286" style="margin-bottom:12px;" />
+        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">Incoming Message (English or Arabic)</label>
+        <textarea id="msg">Hi, looking for a 2BR off-plan apartment in Dubai Marina around 2.5M AED cash, buying this month.</textarea>
+        <button class="run-btn" onclick="runQualifier()">Run Qualification &amp; Generate n8n Webhook</button>
+
+        <div style="margin-top:18px;">
+          <h2>2. Off-Plan Payment Schedule &amp; Valuation</h2>
+          <div id="breakdown"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Lead Score, Visa Eligibility &amp; WhatsApp Reply</h2>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label">Lead Tier</div>
+            <div class="val" id="kpi-tier">—</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Net Yield (Est.)</div>
+            <div class="val" id="kpi-yield">—</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Golden Visa (2M+)</div>
+            <div class="val" id="kpi-visa">—</div>
+          </div>
+        </div>
+
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Auto-Generated Bilingual WhatsApp Reply</div>
+        <div class="reply-box" id="reply-box" dir="auto">—</div>
+
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Signed n8n / CRM Webhook Payload (<code>X-Webhook-Signature</code>)</div>
+        <pre id="json-out">{}</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      en_hot: "Hi, looking for a 2BR off-plan apartment in Dubai Marina around 2.5M AED cash, buying this month.",
+      ar_hot: "مرحبا، أبحث عن شقة على الخارطة في وسط المدينة بميزانية 2.2 مليون درهم كاش هذا الشهر",
+      en_warm: "Interested in 1BR ready unit in JVC around 1.2M AED with mortgage in 3 months.",
+      cold: "Hello, please send me your brochure."
+    };
+
+    const COMMUNITIES = {
+      "Dubai Marina": ["dubai marina", "marina", "دبي مارينا", "مارينا"],
+      "Downtown Dubai": ["downtown", "burj khalifa", "وسط المدينة", "داون تاون"],
+      "Business Bay": ["business bay", "الخليج التجاري"],
+      "Palm Jumeirah": ["palm jumeirah", "the palm", "نخلة جميرا"],
+      "JVC": ["jvc", "jumeirah village circle", "قرية جميرا"],
+      "Dubai Hills": ["dubai hills", "دبي هيلز"]
+    };
+
+    const BASE_YIELD = {
+      "JVC": 0.078, "Business Bay": 0.071, "Dubai Marina": 0.068,
+      "Dubai Hills": 0.063, "Downtown Dubai": 0.059, "Palm Jumeirah": 0.056
+    };
+
+    function loadPreset(key) {
+      document.getElementById("msg").value = PRESETS[key];
+      runQualifier();
+    }
+
+    function parseBudgetAed(text) {
+      const re = /(?:aed|درهم)?\s*(\d+(?:[.,]\d+)?)\s*(m|million|k|مليون|ألف)?\s*(?:aed|درهم)?/gi;
+      let best = null;
+      for (const m of text.matchAll(re)) {
+        let val = parseFloat(m[1].replace(",", ""));
+        const unit = (m[2] || "").toLowerCase();
+        if (["m", "million", "مليون"].includes(unit)) val *= 1_000_000;
+        else if (["k", "ألف"].includes(unit)) val *= 1_000;
+        else if (val < 100_000) continue;
+        if (val >= 200_000 && val <= 250_000_000) {
+          const rounded = Math.round(val);
+          if (best === null || rounded > best) best = rounded;
+        }
+      }
+      return best;
+    }
+
+    async function sha256Hmac(secret, message) {
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
+      return "sha256=" + Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function runQualifier() {
+      const sender = document.getElementById("sender").value.trim();
+      const msg = document.getElementById("msg").value.trim();
+      const lower = msg.toLowerCase();
+      const language = /[\u0600-\u06FF]/.test(msg) ? "ar" : "en";
+
+      let community = null;
+      for (const [canon, aliases] of Object.entries(COMMUNITIES)) {
+        if (aliases.some(a => lower.includes(a))) { community = canon; break; }
+      }
+
+      const property_type = ["off-plan", "off plan", "pre-launch", "على الخارطة"].some(k => lower.includes(k)) ? "off-plan" : "ready";
+      let payment_method = "unknown";
+      if (["cash", "كاش", "نقدا"].some(k => lower.includes(k))) payment_method = "cash";
+      else if (["mortgage", "finance", "loan", "تمويل", "رهن"].some(k => lower.includes(k))) payment_method = "mortgage";
+
+      let timeline = "exploring";
+      if (["this month", "immediate", "asap", "now", "فوري", "هذا الشهر"].some(k => lower.includes(k))) timeline = "immediate";
+      else if (["quarter", "3 months", "أشهر"].some(k => lower.includes(k))) timeline = "1-3_months";
+
+      const brMatch = lower.match(/\b([1-6])\s*(?:br|bed|bedroom|غرف|غرفة)\b/);
+      const bedrooms = brMatch ? parseInt(brMatch[1], 10) : null;
+      const budget_aed = parseBudgetAed(msg);
+
+      const profile = { language, community, budget_aed, property_type, payment_method, timeline, bedrooms };
+
+      let points = 10;
+      const reasons = [];
+      if (budget_aed !== null) {
+        points += 25; reasons.push("budget_specified");
+        if (budget_aed >= 2_000_000) { points += 20; reasons.push("golden_visa_ticket"); }
+      } else reasons.push("missing_budget");
+
+      if (payment_method === "cash") { points += 25; reasons.push("cash_buyer"); }
+      else if (payment_method === "mortgage") { points += 15; reasons.push("mortgage_buyer"); }
+
+      if (timeline === "immediate") { points += 15; reasons.push("immediate_timeline"); }
+      else if (timeline === "1-3_months") { points += 8; reasons.push("near_term_timeline"); }
+
+      if (community) { points += 5; reasons.push("community_matched"); }
+
+      const score = Math.min(points, 100);
+      const tier = score >= 75 ? "HOT" : score >= 45 ? "WARM" : "COLD";
+      const next_action = tier === "HOT" ? "assign_senior_closer_and_send_viewing_link" : tier === "WARM" ? "send_roi_sheet_and_schedule_discovery_call" : "qualify_budget_and_payment_method";
+
+      let valuation = null;
+      if (budget_aed !== null) {
+        const grossRate = BASE_YIELD[community] || 0.065;
+        const netRate = Math.max(grossRate - 0.0115, 0.03);
+        const dld_fee_aed = Math.round(budget_aed * 0.04);
+        valuation = {
+          price_aed: budget_aed,
+          dld_fee_aed,
+          gross_yield_pct: Number((grossRate * 100).toFixed(2)),
+          net_yield_pct: Number((netRate * 100).toFixed(2)),
+          estimated_annual_net_rent_aed: Math.round(budget_aed * netRate),
+          golden_visa_eligible: budget_aed >= 2_000_000,
+          off_plan_schedule: property_type === "off-plan" ? {
+            booking_10_pct_aed: Math.round(budget_aed * 0.10),
+            dld_4_pct_aed: dld_fee_aed,
+            construction_50_pct_aed: Math.round(budget_aed * 0.50),
+            handover_40_pct_aed: Math.round(budget_aed * 0.40)
+          } : null
+        };
+      }
+
+      const area = community || (language === "ar" ? "دبي" : "Dubai");
+      let whatsapp_reply = "";
+      if (language === "ar") {
+        whatsapp_reply = valuation
+          ? `شكراً لتواصلك بخصوص ${area}. بميزانية ${valuation.price_aed.toLocaleString()} درهم، العائد الصافي المتوقع ${valuation.net_yield_pct}% سنوياً (~${valuation.estimated_annual_net_rent_aed.toLocaleString()} درهم). ${valuation.golden_visa_eligible ? "مؤهل للإقامة الذهبية (10 سنوات)." : "خيار استثماري بعائد إيجاري قوي."} تصنيف الأولوية: ${tier}.`
+          : `أهلاً بك! يسعدنا مساعدتك في عقارات ${area}. هل يمكنك مشاركة الميزانية التقريبية بالدرهم الإماراتي وطريقة الدفع (كاش أو تمويل)؟`;
+      } else {
+        whatsapp_reply = valuation
+          ? `Great choice looking at ${area}. At AED ${valuation.price_aed.toLocaleString()}, projected net yield is ${valuation.net_yield_pct}% (~AED ${valuation.estimated_annual_net_rent_aed.toLocaleString()}/yr) with DLD fee AED ${valuation.dld_fee_aed.toLocaleString()}. ${valuation.golden_visa_eligible ? "Eligible for the 10-Year UAE Golden Visa (AED 2M+)." : "Strong rental yield profile."} Our advisor can share floor plans and book a viewing today.`
+          : `Thanks for reaching out about ${area} properties! Could you share your target budget in AED and whether you prefer cash or mortgage?`;
+      }
+
+      document.getElementById("kpi-tier").innerHTML = `<span class="pill ${tier}">${tier} (${score}/100)</span>`;
+      document.getElementById("kpi-yield").textContent = valuation ? `${valuation.net_yield_pct}%` : "N/A";
+      document.getElementById("kpi-visa").innerHTML = valuation
+        ? (valuation.golden_visa_eligible ? `<span class="pill visa">ELIGIBLE</span>` : "Below 2M")
+        : "Pending";
+      document.getElementById("reply-box").textContent = whatsapp_reply;
+
+      const breakdownEl = document.getElementById("breakdown");
+      if (!valuation) {
+        breakdownEl.innerHTML = `<div class="row"><span>Status</span><span>Awaiting AED budget</span></div>`;
+      } else {
+        const s = valuation.off_plan_schedule;
+        breakdownEl.innerHTML = `
+          <div class="row"><span>Property Budget</span><strong>AED ${valuation.price_aed.toLocaleString()}</strong></div>
+          <div class="row"><span>DLD Transfer Fee (4%)</span><span>AED ${valuation.dld_fee_aed.toLocaleString()}</span></div>
+          <div class="row"><span>Est. Annual Net Rent</span><span>AED ${valuation.estimated_annual_net_rent_aed.toLocaleString()}/yr</span></div>
+          ${s ? `
+            <div class="row"><span>Booking (10%)</span><span>AED ${s.booking_10_pct_aed.toLocaleString()}</span></div>
+            <div class="row"><span>Construction (50%)</span><span>AED ${s.construction_50_pct_aed.toLocaleString()}</span></div>
+            <div class="row"><span>Handover (40%)</span><span>AED ${s.handover_40_pct_aed.toLocaleString()}</span></div>
+          ` : `<div class="row"><span>Purchase Type</span><span>Ready Property</span></div>`}
+        `;
+      }
+
+      const body = { source: "whatsapp_cloud_api", sender, profile, valuation, scoring: { score, tier, next_action, reasons }, whatsapp_reply };
+      const sig = await sha256Hmac("dev-n8n-secret", JSON.stringify(body));
+      document.getElementById("json-out").textContent = JSON.stringify({
+        headers: { "Content-Type": "application/json", "X-Webhook-Signature": sig },
+        body
+      }, null, 2);
+    }
+
+    runQualifier();
+  </script>
+</body>
+</html>
